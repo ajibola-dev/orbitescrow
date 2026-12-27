@@ -2,6 +2,8 @@
 
 Agent-task escrow on Stellar's native 2-of-3 multisig. Built for Stellar Hacks: Full Orbit.
 
+**Live demo (testnet): https://orbitescrow.vercel.app**
+
 Paying an AI agent or freelancer per task usually means either paying upfront
 and trusting delivery, or parking funds with a custodial platform. OrbitEscrow
 uses a primitive Stellar already enforces at the network level instead:
