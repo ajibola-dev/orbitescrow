@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0e1a;
+  --card: #121830;
+  --line: #26305c;
+  --text: #eef1ff;
+  --muted: #9aa6d8;
+  --accent: #f5b942;
+  --accent-text: #1a1205;
+  --ok: #3ddc97;
+  --bad: #ff7a7a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(900px 500px at 50% -10%, #1b2450 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+header { text-align: center; margin-bottom: 32px; }
+.orbit {
+  width: 72px; height: 72px; margin: 0 auto 16px; border: 2px solid var(--line);
+  border-radius: 50%; position: relative; transform: rotate(-18deg);
+}
+.orbit::before {
+  content: ""; position: absolute; inset: 24px; border-radius: 50%;
+  background: var(--accent);
+}
+.orbit span {
+  position: absolute; top: -6px; left: 50%; width: 12px; height: 12px;
+  margin-left: -6px; border-radius: 50%; background: var(--text);
+}
+h1 { font-size: 44px; margin: 0 0 12px; letter-spacing: -0.02em; }
+.tagline { color: var(--muted); line-height: 1.6; max-width: 620px; margin: 0 auto 14px; }
+.tagline strong { color: var(--text); }
+.badge {
+  display: inline-block; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; font-size: 13px; color: var(--accent); margin: 0;
+}
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.how div {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.how span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px; margin-bottom: 16px;
+}
+.card h2 { margin: 0 0 10px; font-size: 20px; }
+.muted { color: var(--muted); font-size: 14px; line-height: 1.55; }
+button {
+  background: var(--accent); color: var(--accent-text); border: 0; border-radius: 10px;
+  padding: 11px 18px; font-weight: 650; font-size: 15px; cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: wait; }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+button.danger { color: var(--bad); }
+label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+input {
+  display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: #0d1230; color: var(--text); font-size: 15px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.parties, .proof { list-style: none; margin: 0; padding: 0; }
+.parties li, .proof li {
+  display: flex; gap: 14px; align-items: baseline; padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.parties li:first-child, .proof li:first-child { border-top: 0; }
+.role { text-transform: capitalize; font-weight: 650; min-width: 64px; }
+.proof li { justify-content: space-between; }
+.alert { border-radius: 12px; padding: 13px 16px; font-size: 14px; line-height: 1.5; }
+.alert.ok { background: rgba(61, 220, 151, 0.12); color: var(--ok); }
+.alert.error { background: rgba(255, 122, 122, 0.12); color: var(--bad); }
+.escrow { border-top: 1px solid var(--line); padding: 16px 0; }
+.escrow:first-of-type { border-top: 0; }
+.escrow-head { display: flex; justify-content: space-between; align-items: center; }
+.status { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
+.status.funded { color: var(--accent); }
+.status.released { color: var(--ok); }
+.status.refunded { color: var(--muted); }
+.txs { display: flex; gap: 16px; font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+code { background: #0d1230; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+footer { color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
+@media (max-width: 620px) {
+  .how { grid-template-columns: 1fr; }
+  h1 { font-size: 34px; }
+}
